@@ -1,6 +1,7 @@
 // node src/check-tls.ts [--strict] <host[:port]> [...]
 // Prints the key exchange each host picks. Exit 0 when every host answered; with --strict, exit 1 when any
 // host still uses classical key exchange (for a scheduled CI job). Exit 2 when a host can't be reached.
+import { requireRuntime } from './runtime.ts';
 import { checkHost, type TlsResult } from './tls.ts';
 
 export function line(r: TlsResult): string {
@@ -14,6 +15,7 @@ export function exitCode(results: (TlsResult | Error)[], strict: boolean): numbe
 }
 
 if (import.meta.main) {
+  requireRuntime();
   const args = process.argv.slice(2);
   const strict = args.includes('--strict');
   const hosts = args.filter((a) => !a.startsWith('--'));

@@ -1,7 +1,6 @@
 # pq-web-app
 
-[![ci](https://github.com/fullstack-school/pq-web-app/actions/workflows/ci.yml/badge.svg)](https://github.com/fullstack-school/pq-web-app/actions/workflows/ci.yml) [![Node 24.7+](https://img.shields.io/badge/node-24.7%2B-2f6f4f)](https://nodejs.org) [![Article](https://img.shields.io/badge/article-fullstack.school-2f6f4f)](https://fullstack.school/post-quantum-web-app/)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/fullstack-school/pq-web-app)
+[![ci](https://github.com/fullstack-school/pq-web-app/actions/workflows/ci.yml/badge.svg)](https://github.com/fullstack-school/pq-web-app/actions/workflows/ci.yml) [![Node 24.7+](https://img.shields.io/badge/node-24.7%2B-2f6f4f)](https://nodejs.org) [![Article](https://img.shields.io/badge/article-fullstack.school-2f6f4f)](https://fullstack.school/post-quantum-web-app/) [![Open in Codespaces](https://img.shields.io/badge/open_in-Codespaces-24292f?logo=github&logoColor=white)](https://codespaces.new/fullstack-school/pq-web-app)
 
 Checks whether a server negotiates post-quantum TLS, and measures what ML-DSA does to your JWTs.
 
@@ -51,7 +50,7 @@ Apple M5 Max, Darwin arm64, Node v24.22.0, OpenSSL 3.5.8, 500 runs
 
 ## Use it in your project
 
-Watch your own hosts. This workflow downloads the two check files at a fixed tag and fails, once a week, while any host still uses classical key exchange:
+Watch your own hosts. This workflow downloads the check's three files at a fixed tag and fails, once a week, while any host still uses classical key exchange:
 
 ```yaml
 # .github/workflows/pq-tls.yml
@@ -66,8 +65,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: |
-          for f in tls.ts check-tls.ts; do
-            curl -fsSLO "https://raw.githubusercontent.com/fullstack-school/pq-web-app/v1.0.0/src/$f"
+          for f in runtime.ts tls.ts check-tls.ts; do
+            curl -fsSLO "https://raw.githubusercontent.com/fullstack-school/pq-web-app/v1.1.0/src/$f"
           done
           node check-tls.ts --strict example.com api.example.com
 ```
@@ -101,6 +100,7 @@ export function verifyJwt(alg: Alg, token: string, key: KeyObject): Record<strin
 | [`src/check-tls.ts`](src/check-tls.ts) | The command line: one line per host; `--strict` exits 1 on a classical host |
 | [`src/jwt.ts`](src/jwt.ts) | A minimal JWS signer and verifier for HS256, RS256, ES256 and ML-DSA-44, -65 and -87 |
 | [`src/bench-tokens.ts`](src/bench-tokens.ts) | Signs the same five-claim token with each algorithm and reports sizes and median times |
+| [`src/runtime.ts`](src/runtime.ts) | Refuses to run on Node before 24.7 or OpenSSL before 3.5, which would report every host as classical |
 
 The check reads the group from the live connection:
 
@@ -129,6 +129,7 @@ const socket = tls.connect(options, () => {
 - ML-DSA signatures are the sizes FIPS 204 specifies: 2,420, 3,309 and 4,627 bytes.
 - An ML-DSA-65 session token is over 4,096 bytes; an ML-DSA-44 one is under.
 - `--strict` exits 1 when a host uses classical key exchange, and a host that can't be reached exits 2.
+- Node before 24.7 or OpenSSL before 3.5 is refused, so an old runtime can't report a false NOPQ.
 - A Cloudflare host negotiates `X25519MLKEM768` with Node 24's defaults (needs the network).
 
 ## Limits

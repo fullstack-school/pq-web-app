@@ -3,6 +3,7 @@
 import os from 'node:os';
 import { performance } from 'node:perf_hooks';
 import { ALGS, type Alg, signJwt, verifyJwt } from './jwt.ts';
+import { requireRuntime } from './runtime.ts';
 
 /** Browsers must support at least 4,096 bytes per cookie, name and attributes included (RFC 6265, 6.1). */
 export const COOKIE_LIMIT = 4096;
@@ -41,6 +42,7 @@ export function measure(alg: Alg, runs: number) {
 }
 
 if (import.meta.main) {
+  requireRuntime();
   const runs = Number(process.env.RUNS ?? 500);
   const cpu = os.cpus()[0]?.model ?? os.arch();
   console.log(
