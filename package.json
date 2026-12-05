@@ -1,0 +1,13 @@
+{
+  "name": "pq-web-app",
+  "private": true,
+  "type": "module",
+  "description": "Check a host's TLS key exchange for post-quantum support, and measure JWT sizes and speeds for RS256, ES256, HS256 and ML-DSA.",
+  "license": "MIT",
+  "engines": { "node": ">=24.7" },
+  "scripts": {
+    "check-tls": "node src/check-tls.mjs",
+    "bench-tokens": "node src/bench-tokens.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}
