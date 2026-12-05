@@ -7,10 +7,16 @@ export const PQ_GROUPS = ['X25519MLKEM768', 'SecP256r1MLKEM768', 'SecP384r1MLKEM
 // server picked. If the server supports a hybrid group it picks it; otherwise it falls back to X25519 or a curve.
 export function checkHost(host, { port = 443, timeoutMs = 10_000 } = {}) {
   return new Promise((resolve, reject) => {
-    const socket = tls.connect({ host, port, servername: host, timeout: timeoutMs }, () => {
-      const key = socket.getEphemeralKeyInfo();
-      const group = key?.name ?? null;
-      resolve({ host, port, protocol: socket.getProtocol(), group, postQuantum: PQ_GROUPS.includes(group) });
+    const options = { host, port, servername: host, timeout: timeoutMs };
+    const socket = tls.connect(options, () => {
+      const group = socket.getEphemeralKeyInfo()?.name ?? null;
+      resolve({
+        host,
+        port,
+        protocol: socket.getProtocol(),
+        group,
+        postQuantum: PQ_GROUPS.includes(group),
+      });
       socket.end();
     });
     socket.on('timeout', () => socket.destroy(new Error(`timed out after ${timeoutMs} ms`)));
