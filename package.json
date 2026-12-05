@@ -6,8 +6,17 @@
   "license": "MIT",
   "engines": { "node": ">=24.7" },
   "scripts": {
-    "check-tls": "node src/check-tls.mjs",
-    "bench-tokens": "node src/bench-tokens.mjs",
-    "test": "node --test test/*.test.mjs"
+    "check-tls": "node src/check-tls.ts",
+    "bench-tokens": "node src/bench-tokens.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2"
   }
 }

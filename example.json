@@ -1,0 +1,14 @@
+{
+  "name": "pq-web-app",
+  "title": "Post-quantum crypto for web apps: what to change first",
+  "article": "https://fullstack.school/post-quantum-web-app/",
+  "measured": {
+    "on": "5 Dec 2026 · Apple M5 Max · Node 24.22.0 · OpenSSL 3.5.8",
+    "items": [
+      { "value": "7 of 12", "label": "well-known hosts already negotiate X25519MLKEM768" },
+      { "value": "4,587 B", "label": "an ML-DSA-65 session token: over the 4,096-byte cookie minimum" },
+      { "value": "329 µs", "label": "to sign an ML-DSA-65 token, about the same as RS256 at 325 µs" }
+    ]
+  },
+  "tryInXano": false
+}
