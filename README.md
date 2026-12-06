@@ -100,7 +100,7 @@ export function verifyJwt(alg: Alg, token: string, key: KeyObject): Record<strin
 | [`src/check-tls.ts`](src/check-tls.ts) | The command line: one line per host; `--strict` exits 1 on a classical host |
 | [`src/jwt.ts`](src/jwt.ts) | A minimal JWS signer and verifier for HS256, RS256, ES256 and ML-DSA-44, -65 and -87 |
 | [`src/bench-tokens.ts`](src/bench-tokens.ts) | Signs the same five-claim token with each algorithm and reports sizes and median times |
-| [`src/runtime.ts`](src/runtime.ts) | Refuses to run on Node before 24.7 or OpenSSL before 3.5, which would report every host as classical |
+| [`src/runtime.ts`](src/runtime.ts) | Refuses to run on Node before 24.7 (ML-DSA in `node:crypto`) or OpenSSL before 3.5, which never offers the hybrid group and would report every host as classical |
 
 The check reads the group from the live connection:
 
@@ -129,7 +129,7 @@ const socket = tls.connect(options, () => {
 - ML-DSA signatures are the sizes FIPS 204 specifies: 2,420, 3,309 and 4,627 bytes.
 - An ML-DSA-65 session token is over 4,096 bytes; an ML-DSA-44 one is under.
 - `--strict` exits 1 when a host uses classical key exchange, and a host that can't be reached exits 2.
-- Node before 24.7 or OpenSSL before 3.5 is refused, so an old runtime can't report a false NOPQ.
+- Node before 24.7 or OpenSSL before 3.5 is refused, so an old OpenSSL can't report a false NOPQ.
 - A Cloudflare host negotiates `X25519MLKEM768` with Node 24's defaults (needs the network).
 
 ## Limits

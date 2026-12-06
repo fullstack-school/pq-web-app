@@ -20,7 +20,7 @@ export function runtimeProblem(
   openssl = process.versions.openssl,
 ): string | null {
   if (!atLeast(node, [24, 7]))
-    return `Node ${node} is too old: use Node 24.7 or later (ML-DSA and hybrid TLS need it)`;
+    return `Node ${node} is too old: use Node 24.7 or later (ML-DSA signing in node:crypto needs it)`;
   if (!atLeast(openssl, [3, 5]))
     return `OpenSSL ${openssl} is too old: it never offers X25519MLKEM768, so every host would look classical`;
   return null;
